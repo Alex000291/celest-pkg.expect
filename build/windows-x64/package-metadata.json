@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "package": {
+    "identity": "expect@0.1.0",
+    "name": "expect",
+    "version": "0.1.0"
+  },
+  "target": "x86_64-pc-windows-msvc",
+  "modules": [
+    {
+      "identity": "expect@0.1.0/src/main.celest",
+      "path": "src/main.celest",
+      "exports": [
+        {
+          "kind": "function",
+          "name": "bytes",
+          "source": {"line": 12, "column": 8},
+          "parameters": ["actual", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "functionAbi",
+          "source": {"line": 47, "column": 8},
+          "parameters": ["value", "expectedArity"]
+        },
+        {
+          "kind": "function",
+          "name": "generation",
+          "source": {"line": 56, "column": 8},
+          "parameters": ["value", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "hirVerified",
+          "source": {"line": 62, "column": 8},
+          "parameters": ["value"]
+        },
+        {
+          "kind": "function",
+          "name": "object",
+          "source": {"line": 35, "column": 8},
+          "parameters": ["actual", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "released",
+          "source": {"line": 41, "column": 8},
+          "parameters": ["status"]
+        },
+        {
+          "kind": "function",
+          "name": "results2",
+          "source": {"line": 24, "column": 8},
+          "parameters": ["actualFirst", "actualSecond", "expectedFirst", "expectedSecond"]
+        },
+        {
+          "kind": "function",
+          "name": "results3",
+          "source": {"line": 29, "column": 8},
+          "parameters": ["actualFirst", "actualSecond", "actualThird", "expectedFirst", "expectedSecond", "expectedThird"]
+        },
+        {
+          "kind": "function",
+          "name": "ssaVerified",
+          "source": {"line": 68, "column": 8},
+          "parameters": ["value"]
+        },
+        {
+          "kind": "function",
+          "name": "truth",
+          "source": {"line": 6, "column": 8},
+          "parameters": ["value"]
+        },
+        {
+          "kind": "function",
+          "name": "width",
+          "source": {"line": 18, "column": 8},
+          "parameters": ["actual", "expected"]
+        }
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "identity": "4d2f9e5fd9d59a902dd99838dfa8e307d57ac86189eadc58feb6ba33d3ddecb7",
+      "name": "Function generation assertion uses code metadata",
+      "moduleIdentity": "expect@0.1.0/src/main.celest",
+      "sourceIdentity": "expect@0.1.0/src/main.celest",
+      "range": {"start": {"line": 102, "column": 6}, "end": {"line": 102, "column": 56}}
+    },
+    {
+      "identity": "543d22bf42af76f9836aff9ec050a978fceb4ce4cef3b867f821b5b06c7e0160",
+      "name": "Function ABI assertion uses metadata",
+      "moduleIdentity": "expect@0.1.0/src/main.celest",
+      "sourceIdentity": "expect@0.1.0/src/main.celest",
+      "range": {"start": {"line": 96, "column": 6}, "end": {"line": 96, "column": 44}}
+    },
+    {
+      "identity": "62d6522501519c4d152e36f6c0fd3d8050838ea9f2ab8adf167a9611bc92fd59",
+      "name": "multi-result assertions compare every slot",
+      "moduleIdentity": "expect@0.1.0/src/main.celest",
+      "sourceIdentity": "expect@0.1.0/src/main.celest",
+      "range": {"start": {"line": 79, "column": 6}, "end": {"line": 79, "column": 50}}
+    },
+    {
+      "identity": "64b29c28505702949f3d318f019dca7a49a68763cac3427d362290f2e7636ddd",
+      "name": "bytes and widths accept equal values",
+      "moduleIdentity": "expect@0.1.0/src/main.celest",
+      "sourceIdentity": "expect@0.1.0/src/main.celest",
+      "range": {"start": {"line": 74, "column": 6}, "end": {"line": 74, "column": 44}}
+    },
+    {
+      "identity": "9d7c81222bbc6a45c942b23133daf02fab4c0d6b7de431536bcf15932df09e38",
+      "name": "Object assertions use runtime metadata",
+      "moduleIdentity": "expect@0.1.0/src/main.celest",
+      "sourceIdentity": "expect@0.1.0/src/main.celest",
+      "range": {"start": {"line": 88, "column": 6}, "end": {"line": 88, "column": 46}}
+    }
+  ],
+  "nativeModules": ["Code", "Function", "Object", "Test"],
+  "linkDirectives": []
+}

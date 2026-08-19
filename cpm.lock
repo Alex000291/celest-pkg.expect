@@ -1,0 +1,14 @@
+{
+  "compiler": {
+    "requirement": null,
+    "sha256": "b64b985348da7ad896aa372e01749b86d44c032f3aeda68ad93a795e0abd596c"
+  },
+  "dependencies": [],
+  "manifestHash": "4c2515780dd546eb4f8e60be444973f4c1bb5aa277764c67c3a876f7c23d95b4",
+  "nativeArtifacts": [],
+  "package": "expect@0.1.0",
+  "schemaVersion": 1,
+  "scripts": [],
+  "target": "linux-x64",
+  "targetConfiguration": null
+}

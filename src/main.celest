@@ -1,0 +1,106 @@
+import "std:Test";
+import "std:Object";
+import "std:Function";
+import "std:Code";
+
+export function truth(value) {
+    if (value == 0) {
+        throw "expected truthy value";
+    }
+}
+
+export function bytes(actual, expected) {
+    if (Test.byte_equal(actual, expected) == 0) {
+        throw "byte values differ";
+    }
+}
+
+export function width(actual, expected) {
+    if (Test.byte_width(actual, expected) == 0) {
+        throw "byte width differs";
+    }
+}
+
+export function results2(actualFirst, actualSecond, expectedFirst, expectedSecond) {
+    bytes(actualFirst, expectedFirst);
+    bytes(actualSecond, expectedSecond);
+}
+
+export function results3(actualFirst, actualSecond, actualThird, expectedFirst, expectedSecond, expectedThird) {
+    bytes(actualFirst, expectedFirst);
+    bytes(actualSecond, expectedSecond);
+    bytes(actualThird, expectedThird);
+}
+
+export function object(actual, expected) {
+    if (Test.object_equal(actual, expected) == 0) {
+        throw "Object values differ";
+    }
+}
+
+export function released(status) {
+    if (status != byte(01)) {
+        throw "owned value was not released";
+    }
+}
+
+export function functionAbi(value, expectedArity) {
+    if (Function.arity(value) != expectedArity) {
+        throw "Function ABI arity differs";
+    }
+    if (Function.metadata(value) == 0) {
+        throw "Function ABI metadata is missing";
+    }
+}
+
+export function generation(value, expected) {
+    if (Code.generation(value) != expected) {
+        throw "Function generation differs";
+    }
+}
+
+export function hirVerified(value) {
+    if (Hir.verify(value) == 0) {
+        throw "HIR verification failed";
+    }
+}
+
+export function ssaVerified(value) {
+    if (Ssa.verify(value) == 0) {
+        throw "SSA verification failed";
+    }
+}
+
+test "bytes and widths accept equal values" {
+    bytes(byte(2A 00), byte(2A 00));
+    width(byte(2A 00), 2);
+}
+
+test "multi-result assertions compare every slot" {
+    function pair() { return 20, 22; }
+    byte[1] left = 0;
+    byte[1] right = 0;
+    [left, right] = pair();
+    results2(left, right, byte(14), byte(16));
+    delete[168] pair;
+}
+
+test "Object assertions use runtime metadata" {
+    byte[8] left = Object.create();
+    byte[8] right = Object.create();
+    object(left, right);
+    delete[64] left;
+    delete[64] right;
+}
+
+test "Function ABI assertion uses metadata" {
+    byte[8] value = function(a, b) { return a + b; };
+    functionAbi(value, byte(02 00 00 00 00 00 00 00));
+    delete[168] value;
+}
+
+test "Function generation assertion uses code metadata" {
+    byte[8] value = function() { return 1; };
+    generation(value, Function.generation(value));
+    delete[168] value;
+}
