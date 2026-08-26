@@ -2,6 +2,74 @@ import "std:Test";
 import "std:Object";
 import "std:Function";
 import "std:Code";
+import "std:JSON";
+import "std:Bytes";
+
+function describe(value) {
+    if (Object.is_object(value) == 0) return "byte value";
+    byte[8] encoded = JSON.stringify(value);
+    return Bytes.dynamic_bytes((Object)encoded);
+}
+
+export function equal(actual, expected) {
+    byte[8] actualObject = Object.is_object(actual);
+    byte[8] expectedObject = Object.is_object(expected);
+    if (actualObject != expectedObject)
+        throw "expected equal values; actual and expected types differ";
+    if (actualObject != 0) {
+        byte[8] actualEncoded = JSON.stringify(actual);
+        byte[8] expectedEncoded = JSON.stringify(expected);
+        if (Test.byte_equal(Bytes.dynamic_bytes((Object)actualEncoded),
+                Bytes.dynamic_bytes((Object)expectedEncoded)) == 0)
+            throw "expected equal values; actual=" + describe(actual) +
+                " expected=" + describe(expected);
+        return;
+    }
+    if (Test.byte_equal(actual, expected) == 0)
+        throw "expected equal byte values";
+}
+
+export function notEqual(actual, expected) {
+    byte[8] equalValue = 0;
+    try {
+        equal(actual, expected);
+        equalValue = 1;
+    } catch mismatch {
+        equalValue = 0;
+    }
+    if (equalValue != 0) throw "expected different values";
+}
+
+export function throws(callback) {
+    try {
+        callback();
+    } catch failure {
+        return failure;
+    }
+    throw "expected callback to throw";
+}
+
+export async function rejects(callback) {
+    try {
+        await callback();
+    } catch failure {
+        return failure;
+    }
+    throw "expected asynchronous callback to reject";
+}
+
+export function property(value, name, expected) {
+    if (Object.is_object(value) == 0) throw "expected an Object";
+    if (Object.address(value, name) == 0) throw "expected Object property is missing";
+    equal(Object.get(value, name), expected);
+}
+
+export function approximately(actual, expected, tolerance) {
+    byte[8] difference = 0;
+    if (actual >= expected) difference = actual - expected;
+    else difference = expected - actual;
+    if (difference > tolerance) throw "numeric values differ beyond tolerance";
+}
 
 export function truth(value) {
     if (value == 0) {
@@ -33,9 +101,8 @@ export function results3(actualFirst, actualSecond, actualThird, expectedFirst, 
 }
 
 export function object(actual, expected) {
-    if (Test.object_equal(actual, expected) == 0) {
+    if (Test.object_equal(actual, expected) == 0)
         throw "Object values differ";
-    }
 }
 
 export function released(status) {
