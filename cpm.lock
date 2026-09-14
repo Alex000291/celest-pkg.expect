@@ -1,12 +1,12 @@
 {
   "compiler": {
     "requirement": null,
-    "sha256": "8c38097dbc5897c660ac02d61a259f1f513b2c5fd89b6bf534122de2529fa903"
+    "sha256": "a2be0ceb4fb4931b513aa1d51dc2421b3272fb99e59d0ba91a01f539d5f398b3"
   },
   "dependencies": [],
-  "manifestHash": "4c2515780dd546eb4f8e60be444973f4c1bb5aa277764c67c3a876f7c23d95b4",
+  "manifestHash": "3f7a8da1844b0f1327dfc8f5be7f1f859333861501892f4970e05aa932f82deb",
   "nativeArtifacts": [],
-  "package": "expect@0.1.0",
+  "package": "expect@1.0.0",
   "schemaVersion": 1,
   "scripts": [],
   "target": "windows-x64",

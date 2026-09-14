@@ -3,7 +3,7 @@
   "name": "expect",
   "title": { "en": "Expect", "zh": "Expect 断言" },
   "summary": { "en": "Assertions for bytes, widths, objects, multiple results, Function ABI, code generations, HIR, and SSA.", "zh": "面向字节、宽度、对象、多返回值、函数 ABI、代码代际、HIR 与 SSA 的断言库。" },
-  "compatibility": { "en": "Celest 0.1 and cpm test", "zh": "Celest 0.1 与 cpm test" },
+  "compatibility": { "en": "Celest 1.0 and cpm test", "zh": "Celest 1.0 与 cpm test" },
   "sections": [
     { "id": "assertions", "title": { "en": "Assertions", "zh": "断言" }, "description": { "en": "Import expect and call the exported assertion Functions inside built-in test blocks.", "zh": "导入 expect，并在内置 test 块中调用导出的断言函数。" }, "module": "expect", "source": "src/main.celest", "example": "src/main.celest" }
   ]

@@ -8,7 +8,7 @@ import "std:Bytes";
 function describe(value) {
     if (Object.is_object(value) == 0) return "byte value";
     byte[8] encoded = JSON.stringify(value);
-    return Bytes.dynamic_bytes((Object)encoded);
+    return Bytes.dynamic_bytes(encoded);
 }
 
 export function equal(actual, expected) {
@@ -19,8 +19,8 @@ export function equal(actual, expected) {
     if (actualObject != 0) {
         byte[8] actualEncoded = JSON.stringify(actual);
         byte[8] expectedEncoded = JSON.stringify(expected);
-        if (Test.byte_equal(Bytes.dynamic_bytes((Object)actualEncoded),
-                Bytes.dynamic_bytes((Object)expectedEncoded)) == 0)
+        if (Test.byte_equal(Bytes.dynamic_bytes(actualEncoded),
+                Bytes.dynamic_bytes(expectedEncoded)) == 0)
             throw "expected equal values; actual=" + describe(actual) +
                 " expected=" + describe(expected);
         return;

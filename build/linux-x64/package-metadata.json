@@ -1,80 +1,116 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "package": {
-    "identity": "expect@0.1.0",
+    "identity": "expect@1.0.0",
     "name": "expect",
-    "version": "0.1.0"
+    "version": "1.0.0"
   },
   "target": "x86_64-pc-linux-gnu",
   "modules": [
     {
-      "identity": "expect@0.1.0/src/main.celest",
+      "identity": "expect@1.0.0/src/main.celest",
       "path": "src/main.celest",
       "exports": [
         {
           "kind": "function",
+          "name": "approximately",
+          "source": {"line": 67, "column": 8},
+          "parameters": ["actual", "expected", "tolerance"]
+        },
+        {
+          "kind": "function",
           "name": "bytes",
-          "source": {"line": 12, "column": 8},
+          "source": {"line": 80, "column": 8},
+          "parameters": ["actual", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "equal",
+          "source": {"line": 14, "column": 8},
           "parameters": ["actual", "expected"]
         },
         {
           "kind": "function",
           "name": "functionAbi",
-          "source": {"line": 47, "column": 8},
+          "source": {"line": 114, "column": 8},
           "parameters": ["value", "expectedArity"]
         },
         {
           "kind": "function",
           "name": "generation",
-          "source": {"line": 56, "column": 8},
+          "source": {"line": 123, "column": 8},
           "parameters": ["value", "expected"]
         },
         {
           "kind": "function",
           "name": "hirVerified",
-          "source": {"line": 62, "column": 8},
+          "source": {"line": 129, "column": 8},
           "parameters": ["value"]
         },
         {
           "kind": "function",
-          "name": "object",
-          "source": {"line": 35, "column": 8},
+          "name": "notEqual",
+          "source": {"line": 32, "column": 8},
           "parameters": ["actual", "expected"]
         },
         {
           "kind": "function",
+          "name": "object",
+          "source": {"line": 103, "column": 8},
+          "parameters": ["actual", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "property",
+          "source": {"line": 61, "column": 8},
+          "parameters": ["value", "name", "expected"]
+        },
+        {
+          "kind": "function",
+          "name": "rejects",
+          "source": {"line": 52, "column": 14},
+          "parameters": ["callback"]
+        },
+        {
+          "kind": "function",
           "name": "released",
-          "source": {"line": 41, "column": 8},
+          "source": {"line": 108, "column": 8},
           "parameters": ["status"]
         },
         {
           "kind": "function",
           "name": "results2",
-          "source": {"line": 24, "column": 8},
+          "source": {"line": 92, "column": 8},
           "parameters": ["actualFirst", "actualSecond", "expectedFirst", "expectedSecond"]
         },
         {
           "kind": "function",
           "name": "results3",
-          "source": {"line": 29, "column": 8},
+          "source": {"line": 97, "column": 8},
           "parameters": ["actualFirst", "actualSecond", "actualThird", "expectedFirst", "expectedSecond", "expectedThird"]
         },
         {
           "kind": "function",
           "name": "ssaVerified",
-          "source": {"line": 68, "column": 8},
+          "source": {"line": 135, "column": 8},
           "parameters": ["value"]
         },
         {
           "kind": "function",
+          "name": "throws",
+          "source": {"line": 43, "column": 8},
+          "parameters": ["callback"]
+        },
+        {
+          "kind": "function",
           "name": "truth",
-          "source": {"line": 6, "column": 8},
+          "source": {"line": 74, "column": 8},
           "parameters": ["value"]
         },
         {
           "kind": "function",
           "name": "width",
-          "source": {"line": 18, "column": 8},
+          "source": {"line": 86, "column": 8},
           "parameters": ["actual", "expected"]
         }
       ]
@@ -82,41 +118,42 @@
   ],
   "tests": [
     {
-      "identity": "4d2f9e5fd9d59a902dd99838dfa8e307d57ac86189eadc58feb6ba33d3ddecb7",
-      "name": "Function generation assertion uses code metadata",
-      "moduleIdentity": "expect@0.1.0/src/main.celest",
-      "sourceIdentity": "expect@0.1.0/src/main.celest",
-      "range": {"start": {"line": 102, "column": 6}, "end": {"line": 102, "column": 56}}
-    },
-    {
-      "identity": "543d22bf42af76f9836aff9ec050a978fceb4ce4cef3b867f821b5b06c7e0160",
-      "name": "Function ABI assertion uses metadata",
-      "moduleIdentity": "expect@0.1.0/src/main.celest",
-      "sourceIdentity": "expect@0.1.0/src/main.celest",
-      "range": {"start": {"line": 96, "column": 6}, "end": {"line": 96, "column": 44}}
-    },
-    {
-      "identity": "62d6522501519c4d152e36f6c0fd3d8050838ea9f2ab8adf167a9611bc92fd59",
+      "identity": "5147c8d6ef283d646bdbcbf0c46e2762a2ad4516c9fdf13513b46f40757543aa",
       "name": "multi-result assertions compare every slot",
-      "moduleIdentity": "expect@0.1.0/src/main.celest",
-      "sourceIdentity": "expect@0.1.0/src/main.celest",
-      "range": {"start": {"line": 79, "column": 6}, "end": {"line": 79, "column": 50}}
+      "moduleIdentity": "expect@1.0.0/src/main.celest",
+      "sourceIdentity": "expect@1.0.0/src/main.celest",
+      "range": {"start": {"line": 146, "column": 6}, "end": {"line": 146, "column": 50}}
     },
     {
-      "identity": "64b29c28505702949f3d318f019dca7a49a68763cac3427d362290f2e7636ddd",
+      "identity": "5efff5c282824af38ba8d9e415ac30005bbc736236e972e969c2cacabda54a17",
       "name": "bytes and widths accept equal values",
-      "moduleIdentity": "expect@0.1.0/src/main.celest",
-      "sourceIdentity": "expect@0.1.0/src/main.celest",
-      "range": {"start": {"line": 74, "column": 6}, "end": {"line": 74, "column": 44}}
+      "moduleIdentity": "expect@1.0.0/src/main.celest",
+      "sourceIdentity": "expect@1.0.0/src/main.celest",
+      "range": {"start": {"line": 141, "column": 6}, "end": {"line": 141, "column": 44}}
     },
     {
-      "identity": "9d7c81222bbc6a45c942b23133daf02fab4c0d6b7de431536bcf15932df09e38",
+      "identity": "7bd51349bdd6b3456b3aece73496d4601e75b4f2a8ed70c84d91e1e5b41c0666",
       "name": "Object assertions use runtime metadata",
-      "moduleIdentity": "expect@0.1.0/src/main.celest",
-      "sourceIdentity": "expect@0.1.0/src/main.celest",
-      "range": {"start": {"line": 88, "column": 6}, "end": {"line": 88, "column": 46}}
+      "moduleIdentity": "expect@1.0.0/src/main.celest",
+      "sourceIdentity": "expect@1.0.0/src/main.celest",
+      "range": {"start": {"line": 155, "column": 6}, "end": {"line": 155, "column": 46}}
+    },
+    {
+      "identity": "7c603d6c0cc110669a1fcfad7cf8de76875f059a23c2536e141cb762b0a8f10e",
+      "name": "Function ABI assertion uses metadata",
+      "moduleIdentity": "expect@1.0.0/src/main.celest",
+      "sourceIdentity": "expect@1.0.0/src/main.celest",
+      "range": {"start": {"line": 163, "column": 6}, "end": {"line": 163, "column": 44}}
+    },
+    {
+      "identity": "8a85eefb3eabc2f9a61a9bd99869b5de1909e916d0467395d12b13136cdb9162",
+      "name": "Function generation assertion uses code metadata",
+      "moduleIdentity": "expect@1.0.0/src/main.celest",
+      "sourceIdentity": "expect@1.0.0/src/main.celest",
+      "range": {"start": {"line": 169, "column": 6}, "end": {"line": 169, "column": 56}}
     }
   ],
-  "nativeModules": ["Code", "Function", "Object", "Test"],
+  "contracts": [  ],
+  "nativeModules": ["Bytes", "Code", "Function", "JSON", "Object", "Test"],
   "linkDirectives": []
 }
